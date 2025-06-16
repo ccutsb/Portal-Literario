@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Portal Educativo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <i><img src="img/icon.png" alt="icono" class="icono"></i>
+            <div class="logo">
+                <h1>PORTAL LITERARIO</h1>
+            </div>
+            <button class="menu-toggle" aria-label="Menú">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="recursos.html">Recursos Didácticos</a></li>
+                <li><a href="multimedia.html">Contenido Multimedia</a></li>
+                <li><a href="foro.html">Foro de Discusión</a></li>
+                <li><a href="contacto.html" class="active">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="content-section">
+            <h2>Información de Contacto</h2>
+            <p>Estoy aquí para apoyarte en tu aprendizaje. No dudes en contactarme si tienes dudas sobre los contenidos de Lengua y Literatura o si necesitas orientación adicional.</p>
+        </section>
+
+        <section class="contact-section">
+            <div class="contact-info">
+                <div class="professor-profile">
+                    <img src="img/YO.JPG" alt="Profesora Rayen Rojas" class="avatar">
+                    <h3>Profesora Rayen Rojas</h3>
+                    <p>Docente de Lengua y Literatura</p>
+                </div>
+                <div class="contact-details">
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>rayen.rojas@jan.cl</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+56 9 3094 2871</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>Sala de Profesores, Liceo José Abelardo Nuñez<br>Nº4, Huechuraba.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="office-hours">
+                <h3>Horario de Atención</h3>
+                <div class="schedule-table">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Día</th>
+                                <th>Horario</th>
+                                <th>Tipo de Atención</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Lunes</td>
+                                <td>14:00 - 15:30</td>
+                                <td>Presencial</td>
+                            </tr>
+                            <tr>
+                                <td>Miércoles</td>
+                                <td>15:00 - 16:30</td>
+                                <td>Virtual</td>
+                            </tr>
+                            <tr>
+                                <td>Viernes</td>
+                                <td>13:00 - 14:30</td>
+                                <td>Presencial</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="schedule-note">* Para atención virtual, se utilizará la plataforma Meet. Los enlaces se compartirán a través del correo institucional.</p>
+            </div>
+
+            <div class="contact-form-container">
+                <h3>Formulario de Contacto</h3>
+                <form id="contactForm" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Nombre Completo:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Correo Electrónico:</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Asunto:</label>
+                        <select id="subject" name="subject" required>
+                            <option value="">Seleccione un asunto</option>
+                            <option value="consulta">Consulta Académica</option>
+                            <option value="tarea">Duda sobre Tarea</option>
+                            <option value="recurso">Solicitud de Recurso</option>
+                            <option value="otro">Otro</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Mensaje:</label>
+                        <textarea id="message" name="message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Portal Educativo - Lengua y Literatura</p>
+            <p>Diseñado con ❤️ para la comunidad educativa</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu mensaje! Te responderé a la brevedad.');
+            this.reset();
+        });
+    </script>
+</body>
+</html> 

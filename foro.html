@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Foro de Discusión - Portal Educativo</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav-container">
+            <i><img src="img/icon.png" alt="icono" class="icono"></i>
+            <div class="logo">
+                <h1>PORTAL LITERARIO</h1>
+            </div>
+            <button class="menu-toggle" aria-label="Menú">
+                <i class="fas fa-bars"></i>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="recursos.html">Recursos Didácticos</a></li>
+                <li><a href="multimedia.html">Contenido Multimedia</a></li>
+                <li><a href="foro.html" class="active">Foro de Discusión</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <section class="content-section">
+            <h2>Foro de Discusión</h2>
+            <p>Este espacio está diseñado para fomentar el diálogo y el intercambio de ideas sobre temas relacionados con la Lengua y Literatura. </p>
+            <p>Reglas de convivencia: ¿Qué se espera de tu participación?</p>
+            <ul>
+                <li>Escribe al menos una reflexión o pregunta original relacionada con el tema.</li>
+                <li>Responde o comenta al menos una intervención de otro compañero/a.</li>
+                <li>Sé respetuoso, argumenta tus ideas y usa ejemplos cuando sea posible (puedes incluir imágenes, citas o fragmentos si te ayudan a expresar mejor tu punto de vista).</li>
+            </ul>
+        </section>
+
+        <section class="forum-section">
+            <div class="forum-post">
+                <div class="post-header">
+                    <img src="img/YO.JPG" alt="Profesora Rayen Rojas" class="avatar">
+                    <div class="post-meta">
+                        <h3>¿En qué medida crees que las manifestaciones artísticas y literarias son una forma de resistencia o de poder en la historia? ¿Qué ejemplos has visto en las clases que lo demuestran?</h3>
+                        <p class="post-author">Profesora Rayen Rojas</p>
+                        <p class="post-date">Publicado el 15 de marzo, 2024</p>
+                    </div>
+                </div>
+                <div class="post-content">
+                    <p>Instrucciones para participar en el foro Padlet: <br><br>
+                        Accede al enlace del Padlet que encontrarás más abajo.
+                        Una vez en la página, haz clic en el ícono “+” o en el botón que dice “Agregar publicación” (ubicado abajo a la derecha).
+                       <br><br> Se abrirá una ventana emergente. Ahí debes:
+                        Escribir tu nombre en el título de la publicación (por ejemplo: Camila R.).
+                        <br><br>En el espacio de texto, responde a la pregunta detonadora o plantea una nueva reflexión o pregunta relacionada con el tema.
+                        Si lo deseas, puedes agregar imágenes, videos o enlaces que complementen tu opinión (usa los íconos en la parte inferior de la publicación).
+                        <br>Para cerrar, presiona “Publicar” (ícono de flecha o check).
+                        <br><br>Luego, lee al menos una publicación de un compañero/a y responde con un comentario respetuoso, argumentado y relacionado con la idea planteada.</p>
+                        <a class="link-padlet" href="https://padlet.com/flaviapaskal97/foro-interactivo-pz8tibf14xppmtzo ">ACCESO FORO PADLET</a>
+                </div>
+            </div>
+
+            <div class="comments-section">
+
+                <form class="comment-form" id="commentForm">
+                    <h3>Agregar un comentario</h3>
+                    <div class="form-group">
+                        <label for="name">Nombre:</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="comment">Comentario:</label>
+                        <textarea id="comment" name="comment" rows="4" required></textarea>
+                    </div>
+                    <button type="submit" class="btn">Publicar Comentario</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Portal Educativo - Lengua y Literatura</p>
+            <p>Diseñado con ❤️ para la comunidad educativa</p>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('commentForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('¡Gracias por tu comentario! Será revisado y publicado pronto.');
+            this.reset();
+        });
+    </script>
+</body>
+</html> 
