@@ -86,16 +86,40 @@ body {
     text-decoration: none;
     color: var(--white);
     font-weight: 500;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    transition: all 0.3s ease;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    transition: transform 0.2s ease, color 0.2s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    line-height: 1.2;
+    position: relative;
+    outline: none;
 }
 
-.nav-menu a:hover,
-.nav-menu a.active {
-    background-color: rgba(255,255,255,0.2);
-    color: var(--white);
+/* Pastilla de hover/active (evita "cortes" al wrap y se ve más prolijo) */
+.nav-menu a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: rgba(255, 255, 255, 0.22);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+    z-index: -1;
 }
+
+.nav-menu a:hover::before,
+.nav-menu a.active::before {
+    opacity: 1;
+}
+
+.nav-menu a:focus-visible {
+    box-shadow: 0 0 0 3px rgba(252, 186, 211, 0.45);
+}
+
+
 
 .link-padlet {
     justify-content: center;
@@ -285,6 +309,20 @@ body {
         width: 150px;
         height: 50px;
         margin-left: 0;
+    }
+}
+
+
+@media (max-width: 920px) {
+    .nav-menu {
+        gap: 1rem;
+    }
+    .nav-menu a {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.95rem;
+    }
+    .logo h1 {
+        font-size: 1.35rem;
     }
 }
 
@@ -886,6 +924,30 @@ body {
     outline: none;
 }
 
+
+/* Accesibilidad y feedback en formularios */
+.form-group input:focus-visible,
+.form-group select:focus-visible,
+.form-group textarea:focus-visible {
+    box-shadow: 0 0 0 3px rgba(168, 216, 234, 0.45);
+}
+
+.form-group input:invalid,
+.form-group select:invalid,
+.form-group textarea:invalid {
+    border-color: rgba(252, 186, 211, 0.9);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: rgba(72, 76, 127, 0.55);
+}
+
+/* Botón accesible */
+.btn:focus-visible {
+    box-shadow: 0 0 0 3px rgba(252, 186, 211, 0.5);
+}
+
 /* Ajustes responsivos */
 @media (max-width: 768px) {
     .resource-cards,
@@ -921,9 +983,47 @@ body {
     .contact-card p {
         font-size: 1rem;
     }
+
+    div.logo h1 {
+        margin-left: -50px;
+    }
+}
+
+
+/* Media responsiva dentro de tarjetas (evita desbordes en mobile) */
+.resource-card img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.resource-card iframe {
+    width: 100% !important;
+    max-width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto !important;
+    border-radius: 10px;
 }
 
 /* Animaciones */
+
+/* Estado inicial para animación (controlado por JS) */
+.link-card,
+.content-section,
+.resources-section,
+.media-section,
+.forum-section,
+.contact-section {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.animate-in {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
 @keyframes fadeIn {
     from {
         opacity: 0;
